@@ -9,6 +9,9 @@ export type Character = {
   maxHp: number;
   xp: number;
   level: number;
+  resource: number;
+  maxResource: number;
+  resourceName: string;
 };
 
 export type ItemType =

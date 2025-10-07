@@ -135,6 +135,9 @@ export default function PlayPage() {
         maxHp: 100,
         xp: 0,
         level: 1,
+        resource: 100,
+        maxResource: 100,
+        resourceName: characterClass?.resource || 'Stamina',
       };
       dispatch(setCharacter(newCharacter));
 

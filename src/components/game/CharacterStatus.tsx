@@ -9,6 +9,7 @@ type CharacterStatusProps = {
 export default function CharacterStatus({ character }: CharacterStatusProps) {
   const hpPercentage = (character.hp / character.maxHp) * 100;
   const xpPercentage = (character.xp % 100);
+  const resourcePercentage = (character.resource / character.maxResource) * 100;
 
   return (
     <div data-sidebar="group" className="p-2">
@@ -41,6 +42,18 @@ export default function CharacterStatus({ character }: CharacterStatusProps) {
               </span>
             </div>
             <Progress value={hpPercentage} className="h-2" />
+          </div>
+           <div className="space-y-1">
+            <div className="flex items-center justify-between text-xs text-muted-foreground">
+              <span className="flex items-center gap-1.5">
+                <Shield className="w-3 h-3 text-blue-500" />
+                {character.resourceName}
+              </span>
+              <span>
+                {character.resource} / {character.maxResource}
+              </span>
+            </div>
+            <Progress value={resourcePercentage} className="h-2" />
           </div>
           <div className="space-y-1">
             <div className="flex items-center justify-between text-xs text-muted-foreground">
