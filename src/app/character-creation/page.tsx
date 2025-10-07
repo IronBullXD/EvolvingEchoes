@@ -21,7 +21,6 @@ import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
@@ -120,169 +119,172 @@ export default function CharacterCreationPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-4">
-      <Card className="w-full max-w-lg">
-        <CardHeader>
-          <CardTitle className="font-headline text-3xl">
-            Create Your Character
-          </CardTitle>
-          <CardDescription>
-            Define who you are before you set out on your journey.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
+    <div className="flex min-h-screen items-center justify-center bg-background p-4 font-body">
+      <div className="w-full max-w-6xl">
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-              <FormField
-                control={form.control}
-                name="name"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Character Name</FormLabel>
-                    <FormControl>
-                      <Input placeholder="Elara" {...field} />
-                    </FormControl>
-                    <FormDescription>
-                      This is your character&apos;s name.
-                    </FormDescription>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="gender"
-                render={({ field }) => (
-                  <FormItem className="space-y-3">
-                    <FormLabel>Gender</FormLabel>
-                    <FormControl>
-                      <RadioGroup
-                        onValueChange={field.onChange}
-                        defaultValue={field.value}
-                        className="flex flex-col space-y-1"
-                      >
-                        <FormItem className="flex items-center space-x-3 space-y-0">
-                          <FormControl>
-                            <RadioGroupItem value="female" />
-                          </FormControl>
-                          <FormLabel className="font-normal">Female</FormLabel>
-                        </FormItem>
-                        <FormItem className="flex items-center space-x-3 space-y-0">
-                          <FormControl>
-                            <RadioGroupItem value="male" />
-                          </FormControl>
-                          <FormLabel className="font-normal">Male</FormLabel>
-                        </FormItem>
-                      </RadioGroup>
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="class"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Class</FormLabel>
-                    <FormDescription>
-                      Your class defines your abilities and role in the world.
-                    </FormDescription>
-                    <Carousel setApi={setClassApi} className="w-full">
-                      <CarouselContent>
-                        {characterClasses.map((characterClass, index) => (
-                          <CarouselItem
-                            key={characterClass.id}
-                            className="basis-full"
+            <form onSubmit={form.handleSubmit(onSubmit)} className="grid grid-cols-1 md:grid-cols-2 md:gap-12">
+
+              {/* Left Column */}
+              <div className="space-y-8 flex flex-col justify-center">
+                  <div className="text-center md:text-left">
+                    <h1 className="text-4xl md:text-5xl font-bold font-headline tracking-tighter text-foreground">
+                      Create Your Character
+                    </h1>
+                    <p className="text-lg text-muted-foreground mt-2">
+                      Define who you are before you set out on your journey.
+                    </p>
+                  </div>
+                  <FormField
+                    control={form.control}
+                    name="name"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-lg">Character Name</FormLabel>
+                        <FormControl>
+                          <Input placeholder="Elara" {...field} className="py-6 text-lg"/>
+                        </FormControl>
+                        <FormDescription>
+                          This is your character&apos;s name.
+                        </FormDescription>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="gender"
+                    render={({ field }) => (
+                      <FormItem className="space-y-4">
+                        <FormLabel className="text-lg">Gender</FormLabel>
+                        <FormControl>
+                          <RadioGroup
+                            onValueChange={field.onChange}
+                            defaultValue={field.value}
+                            className="flex space-x-6"
                           >
-                            <div className="p-1">
-                              <Card
-                                className={cn(
-                                  'transition-all',
-                                  currentClass === index
-                                    ? 'border-primary'
-                                    : 'border-border',
-                                )}
-                              >
-                                <CardContent className="flex flex-col items-center justify-center p-6 space-y-2">
-                                  <span className="text-lg font-semibold">
-                                    {characterClass.name}
-                                  </span>
-                                  <p className="text-sm text-center text-muted-foreground">
-                                    {characterClass.description}
-                                  </p>
-                                </CardContent>
-                              </Card>
-                            </div>
-                          </CarouselItem>
-                        ))}
-                      </CarouselContent>
-                      <CarouselPrevious type="button" className="ml-4" />
-                      <CarouselNext type="button" className="mr-4" />
-                    </Carousel>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="origin"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Origin</FormLabel>
-                     <FormDescription>
-                      Your origin determines your starting point in the world.
-                    </FormDescription>
-                    <Carousel setApi={setOriginApi} className="w-full">
-                      <CarouselContent>
-                        {originStories.map((origin, index) => (
-                          <CarouselItem
-                            key={origin.id}
-                            className="basis-full"
-                          >
-                            <div className="p-1">
-                              <Card
-                                className={cn(
-                                  'transition-all',
-                                  currentOrigin === index
-                                    ? 'border-primary'
-                                    : 'border-border',
-                                )}
-                              >
-                                <CardContent className="flex flex-col items-center justify-center p-6 space-y-2">
-                                  <span className="text-lg font-semibold">
-                                    {origin.title}
-                                  </span>
-                                  <p className="text-sm text-center text-muted-foreground">
-                                    {origin.description}
-                                  </p>
-                                </CardContent>
-                              </Card>
-                            </div>
-                          </CarouselItem>
-                        ))}
-                      </CarouselContent>
-                      <CarouselPrevious type="button" className="ml-4" />
-                      <CarouselNext type="button" className="mr-4" />
-                    </Carousel>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <div className="flex justify-center">
-                <Button type="submit">
-                  Begin Your Journey
-                </Button>
+                            <FormItem className="flex items-center space-x-3 space-y-0">
+                              <FormControl>
+                                <RadioGroupItem value="female" id="female" />
+                              </FormControl>
+                              <Label htmlFor="female" className="text-base cursor-pointer">Female</Label>
+                            </FormItem>
+                            <FormItem className="flex items-center space-x-3 space-y-0">
+                              <FormControl>
+                                <RadioGroupItem value="male" id="male"/>
+                              </FormControl>
+                              <Label htmlFor="male" className="text-base cursor-pointer">Male</Label>
+                            </FormItem>
+                          </RadioGroup>
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <div className="flex justify-center md:justify-start pt-8">
+                    <Button type="submit" size="lg" className="text-lg px-10 py-7 shadow-lg hover:shadow-primary/50 transition-shadow">
+                      Begin Your Journey
+                    </Button>
+                  </div>
+              </div>
+
+              {/* Right Column */}
+              <div className="space-y-8 mt-12 md:mt-0">
+                <FormField
+                  control={form.control}
+                  name="class"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-lg">Class</FormLabel>
+                      <FormDescription>
+                        Your class defines your abilities and role in the world.
+                      </FormDescription>
+                      <Carousel setApi={setClassApi} className="w-full">
+                        <CarouselContent>
+                          {characterClasses.map((characterClass, index) => (
+                            <CarouselItem
+                              key={characterClass.id}
+                              className="basis-full md:basis-1/2 lg:basis-1/2"
+                            >
+                              <div className="p-1">
+                                <Card
+                                  className={cn(
+                                    'transition-all border-2',
+                                    currentClass === index
+                                      ? 'border-primary shadow-primary/30 shadow-lg'
+                                      : 'border-border',
+                                  )}
+                                >
+                                  <CardContent className="flex flex-col items-center justify-center p-6 space-y-2 aspect-square">
+                                    <span className="text-xl font-semibold font-headline">
+                                      {characterClass.name}
+                                    </span>
+                                    <p className="text-sm text-center text-muted-foreground grow">
+                                      {characterClass.description}
+                                    </p>
+                                  </CardContent>
+                                </Card>
+                              </div>
+                            </CarouselItem>
+                          ))}
+                        </CarouselContent>
+                        <CarouselPrevious type="button" className="-left-4" />
+                        <CarouselNext type="button" className="-right-4"/>
+                      </Carousel>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="origin"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-lg">Origin</FormLabel>
+                      <FormDescription>
+                        Your origin determines your starting point in the world.
+                      </FormDescription>
+                      <Carousel setApi={setOriginApi} className="w-full">
+                        <CarouselContent>
+                          {originStories.map((origin, index) => (
+                            <CarouselItem
+                              key={origin.id}
+                              className="basis-full md:basis-1/2 lg:basis-1/2"
+                            >
+                              <div className="p-1">
+                                <Card
+                                  className={cn(
+                                    'transition-all border-2',
+                                    currentOrigin === index
+                                      ? 'border-primary shadow-primary/30 shadow-lg'
+                                      : 'border-border',
+                                  )}
+                                >
+                                  <CardContent className="flex flex-col items-center justify-center p-6 space-y-2 aspect-square">
+                                    <span className="text-xl font-semibold font-headline text-center">
+                                      {origin.title}
+                                    </span>
+                                    <p className="text-sm text-center text-muted-foreground grow">
+                                      {origin.description}
+                                    </p>
+                                  </CardContent>
+                                </Card>
+                              </div>
+                            </CarouselItem>
+                          ))}
+                        </CarouselContent>
+                        <CarouselPrevious type="button" className="-left-4" />
+                        <CarouselNext type="button" className="-right-4" />
+                      </Carousel>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
               </div>
             </form>
           </Form>
-        </CardContent>
-        <CardFooter>
-          <p className="text-center text-sm text-muted-foreground">
-            Your choices will shape the world to come.
-          </p>
-        </CardFooter>
-      </Card>
+        </div>
     </div>
   );
 }
+
+    
