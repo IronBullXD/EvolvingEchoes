@@ -1,27 +1,13 @@
 'use server';
 
 import { ai } from '@/ai/genkit';
-import { z } from 'genkit';
-import { Character } from '@/lib/game-types';
 import { originStories } from '@/lib/game-data';
-
-export const GameStateSchema = z.object({
-  character: z.custom<Character>(),
-  story: z.array(z.string()).describe('The last few events in the story.'),
-  playerAction: z.string().describe('The action the player just took.'),
-});
-export type GameState = z.infer<typeof GameStateSchema>;
-
-export const GameUpdateSchema = z.object({
-  story: z
-    .string()
-    .describe('The next part of the story. Keep it to 1-2 sentences.'),
-  actions: z
-    .array(z.string())
-    .length(4)
-    .describe('Four creative, relevant actions the player can take next.'),
-});
-export type GameUpdate = z.infer<typeof GameUpdateSchema>;
+import {
+  GameState,
+  GameStateSchema,
+  GameUpdate,
+  GameUpdateSchema,
+} from './game-schemas';
 
 export async function generateGameUpdate(
   input: GameState,
@@ -37,18 +23,11 @@ export async function generateGameUpdate(
   return gameFlow({ ...input, character: characterWithOrigin });
 }
 
-const gameFlow = ai.defineFlow(
-  {
-    name: 'gameFlow',
-    inputSchema: GameStateSchema,
-    outputSchema: GameUpdateSchema,
-  },
-  async (input) => {
-    const prompt = ai.definePrompt({
-      name: 'gamePrompt',
-      input: { schema: GameStateSchema },
-      output: { schema: GameUpdateSchema },
-      prompt: `You are the Game Master for a text-based RPG called "Evolving Echoes".
+const gamePrompt = ai.definePrompt({
+  name: 'gamePrompt',
+  input: { schema: GameStateSchema },
+  output: { schema: GameUpdateSchema },
+  prompt: `You are the Game Master for a text-based RPG called "Evolving Echoes".
 Your role is to create a dynamic and engaging story for the player.
 The player's character is:
 Name: {{character.name}}
@@ -65,9 +44,16 @@ The most recent story events are:
 The player just chose to: "{{playerAction}}"
 
 Based on this, generate the next part of the story (1-2 sentences) and four new, creative, and relevant actions the player can take. The actions should be different from previous turns.`,
-    });
+});
 
-    const { output } = await prompt(input);
+const gameFlow = ai.defineFlow(
+  {
+    name: 'gameFlow',
+    inputSchema: GameStateSchema,
+    outputSchema: GameUpdateSchema,
+  },
+  async (input) => {
+    const { output } = await gamePrompt(input);
     return output!;
   },
 );

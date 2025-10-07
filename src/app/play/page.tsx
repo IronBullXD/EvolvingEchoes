@@ -30,7 +30,8 @@ import ActionPanel from '@/components/game/ActionPanel';
 import { Skeleton } from '@/components/ui/skeleton';
 import { originStories, initialInventory, locations } from '@/lib/game-data';
 import { useToast } from '@/hooks/use-toast';
-import { generateGameUpdate, type GameState } from '@/ai/flows/game-flow';
+import { generateGameUpdate } from '@/ai/flows/game-flow';
+import type { GameState } from '@/ai/flows/game-schemas';
 
 export default function PlayPage() {
   const router = useRouter();
