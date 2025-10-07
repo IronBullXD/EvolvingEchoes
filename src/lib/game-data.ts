@@ -1,3 +1,5 @@
+import type { GameItem, Location } from './game-types';
+
 export const originStories = [
   {
     id: 'mercenary',
@@ -25,7 +27,7 @@ export const originStories = [
   },
 ];
 
-export const locations = [
+export const locations: Location[] = [
   {
     id: 'elderwood',
     name: 'Elderwood Forest',
@@ -48,13 +50,14 @@ export const locations = [
   },
 ];
 
-export const initialInventory = [
+export const initialInventory: GameItem[] = [
   {
     id: 'health_potion',
     name: 'Health Potion',
     ascii: '[+]',
     quantity: 3,
     description: 'Restores a small amount of health.',
+    type: 'consumable',
   },
   {
     id: 'rusty_sword',
@@ -62,6 +65,7 @@ export const initialInventory = [
     ascii: 'o==>-',
     quantity: 1,
     description: 'A sword well past its prime.',
+    type: 'weapon',
   },
   {
     id: 'gold_coins',
@@ -69,5 +73,6 @@ export const initialInventory = [
     ascii: '($)',
     quantity: 10,
     description: 'Shiny currency.',
+    type: 'currency',
   },
 ];

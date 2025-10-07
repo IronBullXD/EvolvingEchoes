@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-import type { Character } from '@/lib/game-types';
+import type { Character, GameItem } from '@/lib/game-types';
 import { useAppDispatch, useAppSelector, useAppStore } from '@/store/hooks';
 import {
   setCharacter,
@@ -47,6 +47,7 @@ import { originStories, initialInventory, locations } from '@/lib/game-data';
 import { useToast } from '@/hooks/use-toast';
 import { generateGameUpdate } from '@/ai/flows/game-flow';
 import type { GameState } from '@/ai/flows/game-schemas';
+import EquipmentPanel from '@/components/game/EquipmentPanel';
 
 export default function PlayPage() {
   const router = useRouter();
@@ -59,6 +60,10 @@ export default function PlayPage() {
   const { toast } = useToast();
   const [actions, setActions] = useState<string[]>([]);
   const [isGameLoading, setGameLoading] = useState(true);
+
+  // TODO: Replace with a real inventory system
+  const inventoryItems = initialInventory.filter((i) => i.type !== 'weapon');
+  const equippedItems = initialInventory.filter((i) => i.type === 'weapon');
 
   const handleAction = useCallback(
     async (actionText: string) => {
@@ -208,14 +213,23 @@ export default function PlayPage() {
                   <span>Inventory</span>
                 </Button>
               </DialogTrigger>
-              <DialogContent>
+              <DialogContent className="max-w-2xl">
                 <DialogHeader>
-                  <DialogTitle>Inventory</DialogTitle>
+                  <DialogTitle>Inventory & Equipment</DialogTitle>
                   <DialogDescription>
-                    The items you carry on your journey.
+                    The items you carry and what you have equipped.
                   </DialogDescription>
                 </DialogHeader>
-                <Inventory items={initialInventory} />
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-4">
+                  <div className="md:col-span-2">
+                    <h3 className="mb-4 text-lg font-medium">Carried Items</h3>
+                    <Inventory items={inventoryItems} />
+                  </div>
+                  <div>
+                    <h3 className="mb-4 text-lg font-medium">Equipped</h3>
+                    <EquipmentPanel items={equippedItems} />
+                  </div>
+                </div>
               </DialogContent>
             </Dialog>
           </div>

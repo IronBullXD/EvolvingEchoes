@@ -10,12 +10,15 @@ export type Character = {
   level: number;
 };
 
+export type ItemType = 'weapon' | 'armor' | 'accessory' | 'consumable' | 'currency' | 'key';
+
 export type GameItem = {
   id: string;
   name: string;
   ascii: string;
   quantity: number;
   description: string;
+  type: ItemType;
 };
 
 export type Location = {
