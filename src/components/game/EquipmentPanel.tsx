@@ -5,23 +5,22 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
-import { Shield, Sword, Gem, HeartPulse } from 'lucide-react';
+import { Shield, Sword, Gem } from 'lucide-react';
 
 type EquipmentPanelProps = {
   items: GameItem[];
 };
 
 const equipmentSlots = [
-  { id: 'weapon', name: 'Weapon', icon: <Sword className="h-6 w-6" /> },
-  { id: 'armor', name: 'Armor', icon: <Shield className="h-6 w-6" /> },
-  { id: 'accessory', name: 'Accessory', icon: <Gem className="h-6 w-6" /> },
+  { id: 'weapon', name: 'Weapon', icon: <Sword className="h-5 w-5" /> },
+  { id: 'armor', name: 'Armor', icon: <Shield className="h-5 w-5" /> },
+  { id: 'accessory', name: 'Accessory', icon: <Gem className="h-5 w-5" /> },
 ];
 
 const itemIcons: { [key: string]: React.ReactNode } = {
-  weapon: <Sword className="h-8 w-8" />,
-  armor: <Shield className="h-8 w-8" />,
-  accessory: <Gem className="h-8 w-8" />,
-  default: <HeartPulse className="h-8 w-8" />,
+  weapon: <Sword className="h-6 w-6" />,
+  armor: <Shield className="h-6 w-6" />,
+  accessory: <Gem className="h-6 w-6" />,
 };
 
 export default function EquipmentPanel({ items }: EquipmentPanelProps) {
@@ -32,29 +31,29 @@ export default function EquipmentPanel({ items }: EquipmentPanelProps) {
           {equipmentSlots.map((slot) => {
             const equippedItem = items.find((item) => item.type === slot.id);
             return (
-              <div key={slot.id}>
-                <h4 className="text-sm font-medium text-muted-foreground mb-2">
-                  {slot.name}
-                </h4>
-                {equippedItem ? (
-                  <Tooltip delayDuration={0}>
-                    <TooltipTrigger asChild>
-                      <div className="relative flex h-16 w-16 items-center justify-center bg-muted/50 rounded-md hover:bg-muted cursor-pointer transition-colors">
-                        <div className="text-2xl font-code select-none">
-                          {itemIcons[equippedItem.type] || itemIcons.default}
-                        </div>
-                      </div>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                      <p className="font-bold">{equippedItem.name}</p>
-                      <p>{equippedItem.description}</p>
-                    </TooltipContent>
-                  </Tooltip>
-                ) : (
-                  <div className="flex h-16 w-16 items-center justify-center bg-muted/20 rounded-md border-2 border-dashed">
-                    <div className="text-muted-foreground/50">{slot.icon}</div>
-                  </div>
-                )}
+              <div key={slot.id} className="flex items-center gap-4">
+                <div className="flex h-12 w-12 items-center justify-center bg-muted/50 rounded-md border">
+                  <div className="text-muted-foreground">{slot.icon}</div>
+                </div>
+                <div className="flex-1">
+                  <h4 className="text-xs font-medium text-muted-foreground">
+                    {slot.name}
+                  </h4>
+                  {equippedItem ? (
+                    <Tooltip delayDuration={0}>
+                      <TooltipTrigger asChild>
+                        <p className="font-semibold cursor-pointer hover:underline">
+                          {equippedItem.name}
+                        </p>
+                      </TooltipTrigger>
+                      <TooltipContent>
+                        <p>{equippedItem.description}</p>
+                      </TooltipContent>
+                    </Tooltip>
+                  ) : (
+                    <p className="text-muted-foreground/70 italic">Empty</p>
+                  )}
+                </div>
               </div>
             );
           })}

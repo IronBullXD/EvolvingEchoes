@@ -32,9 +32,13 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { originStories } from '@/lib/game-data';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 const formSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters.'),
+  gender: z.enum(['male', 'female', 'non-binary'], {
+    required_error: 'Please select a gender.',
+  }),
   origin: z.string({
     required_error: 'Please select an origin for your character.',
   }),
@@ -46,6 +50,7 @@ export default function CharacterCreationPage() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: '',
+      gender: 'non-binary',
     },
   });
 
@@ -56,7 +61,7 @@ export default function CharacterCreationPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
-      <Card className="w-full max-w-md">
+      <Card className="w-full max-w-lg">
         <CardHeader>
           <CardTitle className="font-headline text-3xl">
             Create Your Character
@@ -80,6 +85,44 @@ export default function CharacterCreationPage() {
                     <FormDescription>
                       This is your character&apos;s name.
                     </FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="gender"
+                render={({ field }) => (
+                  <FormItem className="space-y-3">
+                    <FormLabel>Gender</FormLabel>
+                    <FormControl>
+                      <RadioGroup
+                        onValueChange={field.onChange}
+                        defaultValue={field.value}
+                        className="flex flex-col space-y-1"
+                      >
+                        <FormItem className="flex items-center space-x-3 space-y-0">
+                          <FormControl>
+                            <RadioGroupItem value="female" />
+                          </FormControl>
+                          <FormLabel className="font-normal">Female</FormLabel>
+                        </FormItem>
+                        <FormItem className="flex items-center space-x-3 space-y-0">
+                          <FormControl>
+                            <RadioGroupItem value="male" />
+                          </FormControl>
+                          <FormLabel className="font-normal">Male</FormLabel>
+                        </FormItem>
+                        <FormItem className="flex items-center space-x-3 space-y-0">
+                          <FormControl>
+                            <RadioGroupItem value="non-binary" />
+                          </FormControl>
+                          <FormLabel className="font-normal">
+                            Non-Binary
+                          </FormLabel>
+                        </FormItem>
+                      </RadioGroup>
+                    </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
