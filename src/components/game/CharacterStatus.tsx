@@ -1,12 +1,33 @@
 import type { Character } from '@/lib/game-types';
-import { Progress } from '@/components/ui/progress';
 import { User, Heart, Shield, Star } from 'lucide-react';
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+} from '@/components/ui/chart';
+import { PolarGrid, RadialBar, RadialBarChart } from 'recharts';
 
 type CharacterStatusProps = {
   character: Character;
 };
 
 export default function CharacterStatus({ character }: CharacterStatusProps) {
+  const hpChartData = [
+    {
+      name: 'HP',
+      value: (character.hp / character.maxHp) * 100,
+      fill: 'hsl(var(--red))',
+    },
+  ];
+
+  const xpChartData = [
+    {
+      name: 'XP',
+      value: character.xp % 100,
+      fill: 'hsl(var(--yellow))',
+    },
+  ];
+
   return (
     <div data-sidebar="group" className="p-2">
       <div data-sidebar="group-label" className="flex items-center gap-2">
@@ -25,6 +46,60 @@ export default function CharacterStatus({ character }: CharacterStatusProps) {
             {character.gender} &bull; {character.origin.replace(/_/g, ' ')}
           </p>
         </div>
+        <div className="flex justify-around">
+          <ChartContainer
+            config={{}}
+            className="w-24 h-24"
+          >
+            <RadialBarChart
+              data={hpChartData}
+              startAngle={90}
+              endAngle={-270}
+              innerRadius={32}
+              outerRadius={40}
+              barSize={10}
+              cy="50%"
+            >
+              <PolarGrid
+                gridType="circle"
+                radialLines={false}
+                stroke="none"
+                className="fill-muted"
+              />
+              <RadialBar
+                dataKey="value"
+                background={{ fill: 'hsla(var(--muted))' }}
+                cornerRadius={5}
+              />
+            </RadialBarChart>
+          </ChartContainer>
+          <ChartContainer
+            config={{}}
+            className="w-24 h-24"
+          >
+            <RadialBarChart
+              data={xpChartData}
+              startAngle={90}
+              endAngle={-270}
+              innerRadius={32}
+              outerRadius={40}
+              barSize={10}
+              cy="50%"
+            >
+              <PolarGrid
+                gridType="circle"
+                radialLines={false}
+                stroke="none"
+                className="fill-muted"
+              />
+              <RadialBar
+                dataKey="value"
+                background={{ fill: 'hsla(var(--muted))' }}
+                cornerRadius={5}
+              />
+            </RadialBarChart>
+          </ChartContainer>
+        </div>
 
         <div className="space-y-2">
           <div className="flex items-center justify-between">
@@ -35,10 +110,6 @@ export default function CharacterStatus({ character }: CharacterStatusProps) {
               {character.hp} / {character.maxHp}
             </span>
           </div>
-          <Progress
-            value={(character.hp / character.maxHp) * 100}
-            className="h-2 [&>div]:bg-red-500"
-          />
         </div>
 
         <div className="space-y-2">
@@ -59,10 +130,6 @@ export default function CharacterStatus({ character }: CharacterStatusProps) {
               {character.level} (XP: {character.xp})
             </span>
           </div>
-          <Progress
-            value={character.xp % 100}
-            className="h-2 [&>div]:bg-yellow-500"
-          />
         </div>
       </div>
     </div>

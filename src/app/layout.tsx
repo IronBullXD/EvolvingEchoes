@@ -1,18 +1,18 @@
 import type { Metadata } from 'next';
-import { Literata, Source_Code_Pro } from 'next/font/google';
+import { Inter, Fira_Code } from 'next/font/google';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import StoreProvider from '@/store/StoreProvider';
 
-const literata = Literata({
+const inter = Inter({
   subsets: ['latin'],
-  variable: '--font-literata',
+  variable: '--font-inter',
   display: 'swap',
 });
 
-const sourceCodePro = Source_Code_Pro({
+const firaCode = Fira_Code({
   subsets: ['latin'],
-  variable: '--font-source-code-pro',
+  variable: '--font-fira-code',
   display: 'swap',
 });
 
@@ -29,7 +29,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${literata.variable} ${sourceCodePro.variable} dark`}
+      className={`${inter.variable} ${firaCode.variable} dark`}
     >
       <body className="font-body antialiased">
         <StoreProvider>{children}</StoreProvider>

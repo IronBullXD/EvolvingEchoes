@@ -1,6 +1,6 @@
 import type { Location } from '@/lib/game-types';
 import { Button } from '@/components/ui/button';
-import { Map } from 'lucide-react';
+import { Map, Compass } from 'lucide-react';
 
 type WorldMapProps = {
   locations: Location[];
@@ -18,13 +18,19 @@ export default function WorldMap({
         <span className="text-sm font-medium">World Map</span>
       </div>
       <div data-sidebar="group-content" className="mt-2 flex flex-col gap-1">
+        <div className="aspect-square w-full bg-muted rounded-md flex items-center justify-center mb-2">
+          <p className="text-muted-foreground text-center text-xs">
+            Map coming soon!
+          </p>
+        </div>
         {locations.map((loc) => (
           <Button
             key={loc.id}
             variant="ghost"
-            className="justify-start text-left h-auto"
+            className="justify-start text-left h-auto text-sm"
             onClick={() => onLocationSelect(loc)}
           >
+            <Compass className="mr-2 h-4 w-4" />
             {loc.name}
           </Button>
         ))}

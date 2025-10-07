@@ -1,10 +1,13 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import type { Character } from '@/lib/game-types';
 import { useAppDispatch, useAppSelector, useAppStore } from '@/store/hooks';
-import { setCharacter, setLoading } from '@/store/features/characterSlice';
+import {
+  setCharacter,
+  setLoading as setCharacterLoading,
+} from '@/store/features/characterSlice';
 import { addStoryMessage, setStory } from '@/store/features/storySlice';
 import { saveGameState, loadGameState, deleteGameState } from '@/lib/save-load';
 import {
@@ -18,35 +21,68 @@ import {
   SidebarSeparator,
 } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
-import { LogOut, Save, FolderOpen, Trash2 } from 'lucide-react';
+import { LogOut, Save, FolderOpen, Trash2, Loader2 } from 'lucide-react';
 import CharacterStatus from '@/components/game/CharacterStatus';
 import Inventory from '@/components/game/Inventory';
 import WorldMap from '@/components/game/WorldMap';
 import StoryDisplay from '@/components/game/StoryDisplay';
 import ActionPanel from '@/components/game/ActionPanel';
-import Posts from '@/components/game/Posts';
 import { Skeleton } from '@/components/ui/skeleton';
 import { originStories, initialInventory, locations } from '@/lib/game-data';
 import { useToast } from '@/hooks/use-toast';
+import { generateGameUpdate, type GameState } from '@/ai/flows/game-flow';
 
 export default function PlayPage() {
   const router = useRouter();
   const store = useAppStore();
   const dispatch = useAppDispatch();
-  const { data: character, isLoading } = useAppSelector(
+  const { data: character, isLoading: isCharacterLoading } = useAppSelector(
     (state) => state.character,
   );
   const story = useAppSelector((state) => state.story.messages);
   const { toast } = useToast();
-  const [actions, setActions] = useState<
-    { text: string; action: () => void }[]
-  >([]);
+  const [actions, setActions] = useState<string[]>([]);
+  const [isGameLoading, setGameLoading] = useState(true);
+
+  const handleAction = useCallback(
+    async (actionText: string) => {
+      if (!character) return;
+      setGameLoading(true);
+
+      dispatch(addStoryMessage(`> ${actionText}`));
+
+      const currentState: GameState = {
+        character,
+        story: store.getState().story.messages.slice(-5), // Send last 5 messages
+        playerAction: actionText,
+      };
+
+      try {
+        const update = await generateGameUpdate(currentState);
+        dispatch(addStoryMessage(update.story));
+        setActions(update.actions);
+      } catch (error) {
+        console.error('AI update failed:', error);
+        toast({
+          title: 'The threads of fate are tangled.',
+          description:
+            'The connection to the story wavered. Please try again.',
+          variant: 'destructive',
+        });
+        // Restore previous actions on failure
+        setActions(actions);
+      } finally {
+        setGameLoading(false);
+      }
+    },
+    [character, dispatch, store, toast, actions],
+  );
 
   useEffect(() => {
     const characterData = localStorage.getItem('character');
     if (!characterData) {
       router.replace('/character-creation');
-    } else {
+    } else if (!character) {
       const parsedData = JSON.parse(characterData);
       const origin = originStories.find((o) => o.id === parsedData.origin);
 
@@ -64,48 +100,16 @@ export default function PlayPage() {
       dispatch(setStory([welcomeMessage]));
 
       setActions([
-        {
-          text: 'Survey your surroundings',
-          action: () =>
-            dispatch(
-              addStoryMessage(
-                'The area is quiet, for now. A gentle breeze rustles the leaves of nearby trees.',
-              ),
-            ),
-        },
-        {
-          text: 'Check your pulse',
-          action: () =>
-            dispatch(
-              addStoryMessage(
-                "Your heart beats steadily. You are alive and ready for what's to come.",
-              ),
-            ),
-        },
-        {
-          text: 'Think about your past',
-          action: () =>
-            dispatch(
-              addStoryMessage(
-                origin?.description ||
-                  'You try to remember where you came from, but the memories are hazy.',
-              ),
-            ),
-        },
-        {
-          text: 'Take a step forward',
-          action: () =>
-            dispatch(
-              addStoryMessage(
-                'You step onto the path, and the world seems to hold its breath. Your true adventure is about to unfold.',
-              ),
-            ),
-        },
+        'Survey your surroundings',
+        'Check your pulse',
+        'Think about your past',
+        'Take a step forward',
       ]);
 
-      dispatch(setLoading(false));
+      setGameLoading(false);
+      dispatch(setCharacterLoading(false));
     }
-  }, [router, dispatch]);
+  }, [router, dispatch, character]);
 
   const handleSave = async () => {
     const fullState = store.getState();
@@ -125,6 +129,8 @@ export default function PlayPage() {
         title: 'Game Loaded',
         description: 'Your progress has been restored.',
       });
+      // A simple way to get new actions after loading
+      handleAction('I take a moment to re-assess the situation.');
     } else {
       toast({
         title: 'Load Failed',
@@ -149,12 +155,12 @@ export default function PlayPage() {
     router.push('/');
   };
 
-  if (isLoading || !character) {
+  if (isCharacterLoading || !character) {
     return (
       <div className="flex h-screen items-center justify-center p-8">
         <div className="space-y-4 w-full max-w-md">
           <h2 className="text-2xl font-headline text-center text-muted-foreground">
-            Loading your story...
+            Waking from a dream...
           </h2>
           <Skeleton className="h-10 w-full" />
           <Skeleton className="h-10 w-3/4 mx-auto" />
@@ -183,24 +189,20 @@ export default function PlayPage() {
           <WorldMap
             locations={locations}
             onLocationSelect={(loc) =>
-              dispatch(
-                addStoryMessage(
-                  `You consider traveling to ${loc.name}. ${loc.description}`,
-                ),
-              )
+              handleAction(`I consider traveling to ${loc.name}.`)
             }
           />
         </SidebarContent>
         <SidebarFooter className="grid grid-cols-1 gap-2">
-          <Button variant="outline" onClick={handleSave}>
+          <Button variant="outline" onClick={handleSave} disabled={isGameLoading}>
             <Save className="mr-2 h-4 w-4" />
             <span>Save Game</span>
           </Button>
-          <Button variant="outline" onClick={handleLoad}>
+          <Button variant="outline" onClick={handleLoad} disabled={isGameLoading}>
             <FolderOpen className="mr-2 h-4 w-4" />
             <span>Load Game</span>
           </Button>
-          <Button variant="destructive" onClick={handleReset}>
+          <Button variant="destructive" onClick={handleReset} disabled={isGameLoading}>
             <Trash2 className="mr-2 h-4 w-4" />
             <span>Reset Progress</span>
           </Button>
@@ -217,11 +219,20 @@ export default function PlayPage() {
       <SidebarInset>
         <div className="flex flex-col h-full p-4 md:p-8">
           <StoryDisplay story={story} />
-          <ActionPanel actions={actions} />
-          <div className="mt-8">
-            <Posts />
-          </div>
+          <ActionPanel
+            actions={actions}
+            onAction={handleAction}
+            isLoading={isGameLoading}
+          />
         </div>
+        {isGameLoading && (
+          <div className="absolute inset-0 bg-background/50 backdrop-blur-sm z-50 flex items-center justify-center">
+            <div className="flex items-center space-x-2 text-foreground">
+              <Loader2 className="h-6 w-6 animate-spin" />
+              <span className="text-lg font-medium">The world is changing...</span>
+            </div>
+          </div>
+        )}
       </SidebarInset>
     </SidebarProvider>
   );
