@@ -1,32 +1,14 @@
 import type { Character } from '@/lib/game-types';
 import { User, Heart, Shield, Star } from 'lucide-react';
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-} from '@/components/ui/chart';
-import { PolarGrid, RadialBar, RadialBarChart } from 'recharts';
+import { Progress } from '@/components/ui/progress';
 
 type CharacterStatusProps = {
   character: Character;
 };
 
 export default function CharacterStatus({ character }: CharacterStatusProps) {
-  const hpChartData = [
-    {
-      name: 'HP',
-      value: (character.hp / character.maxHp) * 100,
-      fill: 'hsl(var(--red))',
-    },
-  ];
-
-  const xpChartData = [
-    {
-      name: 'XP',
-      value: character.xp % 100,
-      fill: 'hsl(var(--yellow))',
-    },
-  ];
+  const hpPercentage = (character.hp / character.maxHp) * 100;
+  const xpPercentage = (character.xp % 100);
 
   return (
     <div data-sidebar="group" className="p-2">
@@ -46,71 +28,32 @@ export default function CharacterStatus({ character }: CharacterStatusProps) {
             {character.gender} &bull; {character.origin.replace(/_/g, ' ')}
           </p>
         </div>
-        <div className="flex justify-around">
-          <ChartContainer
-            config={{}}
-            className="w-24 h-24"
-          >
-            <RadialBarChart
-              data={hpChartData}
-              startAngle={90}
-              endAngle={-270}
-              innerRadius={32}
-              outerRadius={40}
-              barSize={10}
-              cy="50%"
-            >
-              <PolarGrid
-                gridType="circle"
-                radialLines={false}
-                stroke="none"
-                className="fill-muted"
-              />
-              <RadialBar
-                dataKey="value"
-                background={{ fill: 'hsla(var(--muted))' }}
-                cornerRadius={5}
-              />
-            </RadialBarChart>
-          </ChartContainer>
-          <ChartContainer
-            config={{}}
-            className="w-24 h-24"
-          >
-            <RadialBarChart
-              data={xpChartData}
-              startAngle={90}
-              endAngle={-270}
-              innerRadius={32}
-              outerRadius={40}
-              barSize={10}
-              cy="50%"
-            >
-              <PolarGrid
-                gridType="circle"
-                radialLines={false}
-                stroke="none"
-                className="fill-muted"
-              />
-              <RadialBar
-                dataKey="value"
-                background={{ fill: 'hsla(var(--muted))' }}
-                cornerRadius={5}
-              />
-            </RadialBarChart>
-          </ChartContainer>
-        </div>
 
-        <div className="space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="flex items-center gap-2 text-muted-foreground">
-              <Heart className="text-red-500 fill-current" /> HP
-            </span>
-            <span>
-              {character.hp} / {character.maxHp}
-            </span>
+        <div className="space-y-3">
+          <div className="space-y-1">
+            <div className="flex items-center justify-between text-xs text-muted-foreground">
+              <span className="flex items-center gap-1.5">
+                <Heart className="w-3 h-3 text-red-500" />
+                HP
+              </span>
+              <span>
+                {character.hp} / {character.maxHp}
+              </span>
+            </div>
+            <Progress value={hpPercentage} className="h-2" />
+          </div>
+          <div className="space-y-1">
+            <div className="flex items-center justify-between text-xs text-muted-foreground">
+              <span className="flex items-center gap-1.5">
+                <Star className="w-3 h-3 text-yellow-400" />
+                XP to Level {character.level + 1}
+              </span>
+              <span>{character.xp % 100} / 100</span>
+            </div>
+            <Progress value={xpPercentage} className="h-2" />
           </div>
         </div>
+
 
         <div className="space-y-2">
           <div className="flex items-center justify-between">
@@ -127,7 +70,7 @@ export default function CharacterStatus({ character }: CharacterStatusProps) {
               <Star className="text-yellow-500 fill-current" /> Level
             </span>
             <span>
-              {character.level} (XP: {character.xp})
+              {character.level}
             </span>
           </div>
         </div>
