@@ -34,6 +34,7 @@ import {
 } from '@/components/ui/card';
 import { characterClasses, originStories } from '@/lib/game-data';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Label } from '@/components/ui/label';
 
 const formSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters.'),
@@ -160,28 +161,45 @@ export default function CharacterCreationPage() {
                 control={form.control}
                 name="origin"
                 render={({ field }) => (
-                  <FormItem>
+                  <FormItem className="space-y-3">
                     <FormLabel>Origin</FormLabel>
-                    <Select
-                      onValueChange={field.onChange}
-                      defaultValue={field.value}
-                    >
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select your origin" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        {originStories.map((origin) => (
-                          <SelectItem key={origin.id} value={origin.id}>
-                            {origin.title}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
                     <FormDescription>
                       Your origin determines your starting point in the world.
                     </FormDescription>
+                    <FormControl>
+                      <RadioGroup
+                        onValueChange={field.onChange}
+                        defaultValue={field.value}
+                        className="space-y-4"
+                      >
+                        {originStories.map((origin) => (
+                          <FormItem key={origin.id}>
+                            <Label
+                              className={`flex items-start space-x-4 rounded-md border p-4 transition-colors hover:bg-accent hover:text-accent-foreground ${
+                                field.value === origin.id
+                                  ? 'bg-accent text-accent-foreground border-primary'
+                                  : 'border-border'
+                              }`}
+                            >
+                              <FormControl>
+                                <RadioGroupItem
+                                  value={origin.id}
+                                  className="mt-1"
+                                />
+                              </FormControl>
+                              <div className="flex-1 space-y-1">
+                                <span className="font-semibold">
+                                  {origin.title}
+                                </span>
+                                <p className="text-sm text-muted-foreground">
+                                  {origin.description}
+                                </p>
+                              </div>
+                            </Label>
+                          </FormItem>
+                        ))}
+                      </RadioGroup>
+                    </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
