@@ -36,7 +36,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 const formSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters.'),
-  gender: z.enum(['male', 'female', 'non-binary'], {
+  gender: z.enum(['male', 'female'], {
     required_error: 'Please select a gender.',
   }),
   origin: z.string({
@@ -50,7 +50,7 @@ export default function CharacterCreationPage() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: '',
-      gender: 'non-binary',
+      gender: 'female',
     },
   });
 
@@ -112,14 +112,6 @@ export default function CharacterCreationPage() {
                             <RadioGroupItem value="male" />
                           </FormControl>
                           <FormLabel className="font-normal">Male</FormLabel>
-                        </FormItem>
-                        <FormItem className="flex items-center space-x-3 space-y-0">
-                          <FormControl>
-                            <RadioGroupItem value="non-binary" />
-                          </FormControl>
-                          <FormLabel className="font-normal">
-                            Non-Binary
-                          </FormLabel>
                         </FormItem>
                       </RadioGroup>
                     </FormControl>
