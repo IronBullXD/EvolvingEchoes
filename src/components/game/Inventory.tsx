@@ -22,12 +22,11 @@ export default function Inventory({ items }: InventoryProps) {
               <TooltipTrigger asChild>
                 <div className="flex items-center justify-between p-2 rounded-md hover:bg-muted cursor-default">
                   <div className="flex items-center gap-2">
-                    <code className="font-code text-accent-foreground text-lg">
-                      {item.ascii}
-                    </code>
                     <span>{item.name}</span>
                   </div>
-                  <span className="text-muted-foreground">x{item.quantity}</span>
+                  <span className="text-muted-foreground">
+                    x{item.quantity}
+                  </span>
                 </div>
               </TooltipTrigger>
               <TooltipContent side="right">
