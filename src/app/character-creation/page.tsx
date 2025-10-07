@@ -39,7 +39,7 @@ import { cn } from '@/lib/utils';
 
 const formSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters.'),
-  gender: z.enum(['male', 'female'], {
+  gender: z.enum(['male', 'female', 'non-binary'], {
     required_error: 'Please select a gender.',
   }),
   class: z.string({
@@ -173,6 +173,12 @@ export default function CharacterCreationPage() {
                                 <RadioGroupItem value="male" id="male"/>
                               </FormControl>
                               <Label htmlFor="male" className="text-base font-normal cursor-pointer">Male</Label>
+                            </FormItem>
+                            <FormItem className="flex items-center space-x-3 space-y-0">
+                              <FormControl>
+                                <RadioGroupItem value="non-binary" id="non-binary" />
+                              </FormControl>
+                              <Label htmlFor="non-binary" className="text-base font-normal cursor-pointer">Non-binary</Label>
                             </FormItem>
                           </RadioGroup>
                         </FormControl>
