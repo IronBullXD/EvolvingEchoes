@@ -15,6 +15,7 @@ import {
   Footprints,
 } from 'lucide-react';
 import React from 'react';
+import { cn } from '@/lib/utils';
 
 // A simple helmet icon as lucide-react doesn't have one.
 const HelmetIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -63,50 +64,51 @@ type EquipmentPanelProps = {
 };
 
 const equipmentSlots = [
-  { id: 'head', name: 'Head', icon: <HelmetIcon className="h-5 w-5" /> },
+  { id: 'head', name: 'Head', icon: <HelmetIcon className="h-5 w-5" />, grid: 'col-start-2 row-start-1' },
+  { id: 'weapon', name: 'Weapon', icon: <Sword className="h-5 w-5" />, grid: 'col-start-1 row-start-2' },
   {
     id: 'torso',
     name: 'Torso',
     icon: <User className="h-5 w-5" />,
+    grid: 'col-start-2 row-start-2',
+    tall: true,
   },
-  { id: 'hands', name: 'Hands', icon: <GlovesIcon className="h-5 w-5" /> },
-  { id: 'legs', name: 'Legs', icon: <Minus className="h-5 w-5 rotate-90" /> },
-  { id: 'feet', name: 'Feet', icon: <Footprints className="h-5 w-5" /> },
-  { id: 'weapon', name: 'Weapon', icon: <Sword className="h-5 w-5" /> },
-  { id: 'accessory', name: 'Accessory', icon: <Sparkles className="h-5 w-5" /> },
+  { id: 'accessory', name: 'Accessory', icon: <Sparkles className="h-5 w-5" />, grid: 'col-start-3 row-start-2' },
+  { id: 'hands', name: 'Hands', icon: <GlovesIcon className="h-5 w-5" />, grid: 'col-start-1 row-start-3' },
+  { id: 'legs', name: 'Legs', icon: <Minus className="h-5 w-5 rotate-90" />, grid: 'col-start-2 row-start-3' },
+  { id: 'feet', name: 'Feet', icon: <Footprints className="h-5 w-5" />, grid: 'col-start-2 row-start-4' },
 ];
 
 export default function EquipmentPanel({ items }: EquipmentPanelProps) {
   return (
     <div className="mt-4 text-sm">
       <TooltipProvider>
-        <div className="space-y-4">
+        <div className="grid grid-cols-3 grid-rows-4 gap-2">
           {equipmentSlots.map((slot) => {
             const equippedItem = items.find((item) => item.type === slot.id);
             return (
-              <div key={slot.id} className="flex items-center gap-4">
-                <div className="flex h-12 w-12 items-center justify-center bg-muted/50 rounded-md border">
-                  <div className="text-muted-foreground">{slot.icon}</div>
-                </div>
-                <div className="flex-1">
-                  <h4 className="text-xs font-medium text-muted-foreground">
-                    {slot.name}
-                  </h4>
-                  {equippedItem ? (
-                    <Tooltip delayDuration={0}>
-                      <TooltipTrigger asChild>
-                        <p className="font-semibold cursor-pointer hover:underline">
-                          {equippedItem.name}
-                        </p>
-                      </TooltipTrigger>
-                      <TooltipContent>
-                        <p>{equippedItem.description}</p>
-                      </TooltipContent>
-                    </Tooltip>
-                  ) : (
-                    <p className="text-muted-foreground/70 italic">Empty</p>
-                  )}
-                </div>
+              <div key={slot.id} className={cn('flex items-center gap-2', slot.grid, slot.tall && 'row-span-2')}>
+                <Tooltip delayDuration={0}>
+                  <TooltipTrigger asChild>
+                    <div className={cn(
+                      "flex h-14 w-14 items-center justify-center bg-muted/50 rounded-md border cursor-pointer",
+                      slot.tall && 'h-full'
+                    )}>
+                      <div className="text-muted-foreground">{slot.icon}</div>
+                    </div>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <h4 className="font-bold">{slot.name}</h4>
+                    {equippedItem ? (
+                      <>
+                        <p>{equippedItem.name}</p>
+                        <p className='text-xs text-muted-foreground'>{equippedItem.description}</p>
+                      </>
+                    ) : (
+                      <p className="text-muted-foreground/70 italic">Empty</p>
+                    )}
+                  </TooltipContent>
+                </Tooltip>
               </div>
             );
           })}
