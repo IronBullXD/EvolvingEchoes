@@ -1,25 +1,42 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
-interface StoryState {
-  messages: string[];
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { story } from '@/lib/story-data';
+
+interface StoryChoice {
+  text: string;
+  next: string;
 }
 
+interface StoryState {
+  currentText: string;
+  choices: StoryChoice[];
+  history: string[];
+}
+
+const startNode = story.start;
+
 const initialState: StoryState = {
-  messages: [],
+  currentText: startNode.text,
+  choices: startNode.choices,
+  history: [startNode.text],
 };
 
 const storySlice = createSlice({
   name: 'story',
   initialState,
   reducers: {
-    addStoryMessage: (state, action: PayloadAction<string>) => {
-      state.messages.push(action.payload);
-    },
-    setStory: (state, action: PayloadAction<string[]>) => {
-      state.messages = action.payload;
+    makeChoice: (state, action: PayloadAction<string>) => {
+      const nextNodeKey = action.payload;
+      const nextNode = story[nextNodeKey as keyof typeof story];
+
+      if (nextNode) {
+        state.currentText = nextNode.text;
+        state.choices = nextNode.choices;
+        state.history.push(nextNode.text);
+      }
     },
   },
 });
 
-export const { addStoryMessage, setStory } = storySlice.actions;
+export const { makeChoice } = storySlice.actions;
 export default storySlice.reducer;
