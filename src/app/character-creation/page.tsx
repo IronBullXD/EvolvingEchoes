@@ -231,8 +231,8 @@ export default function CharacterCreationPage() {
                           </CarouselItem>
                         ))}
                       </CarouselContent>
-                      <CarouselPrevious className="ml-4" />
-                      <CarouselNext className="mr-4" />
+                      <CarouselPrevious type="button" className="ml-4" />
+                      <CarouselNext type="button" className="mr-4" />
                     </Carousel>
                     <FormMessage />
                   </FormItem>
