@@ -1,4 +1,3 @@
-
 import { configureStore } from '@reduxjs/toolkit';
 import counterReducer from './features/counterSlice';
 import characterReducer from './features/characterSlice';

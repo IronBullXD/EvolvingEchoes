@@ -1,4 +1,3 @@
-
 import localforage from 'localforage';
 import { RootState } from '@/store/store';
 
@@ -25,10 +24,10 @@ export const loadGameState = async (): Promise<RootState | null> => {
 };
 
 export const deleteGameState = async (): Promise<void> => {
-    try {
-        await localforage.removeItem(SAVE_GAME_KEY);
-        console.log('Game state deleted.');
-    } catch (error) {
-        console.error('Failed to delete game state:', error);
-    }
-}
+  try {
+    await localforage.removeItem(SAVE_GAME_KEY);
+    console.log('Game state deleted.');
+  } catch (error) {
+    console.error('Failed to delete game state:', error);
+  }
+};

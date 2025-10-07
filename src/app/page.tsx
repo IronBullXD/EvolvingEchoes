@@ -1,11 +1,11 @@
-import Image from "next/image";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
+import Image from 'next/image';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { ArrowRight } from 'lucide-react';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Home() {
-  const landingImage = PlaceHolderImages.find((p) => p.id === "landing-hero");
+  const landingImage = PlaceHolderImages.find((p) => p.id === 'landing-hero');
 
   return (
     <main className="relative flex min-h-screen flex-col items-center justify-center p-8 overflow-hidden">
@@ -41,14 +41,14 @@ export default function Home() {
       </div>
       <footer className="absolute bottom-4 text-center text-foreground/50 z-20 text-sm">
         <p>
-          Press{" "}
+          Press{' '}
           <kbd className="px-2 py-1.5 text-xs font-semibold text-gray-800 bg-gray-100 border border-gray-200 rounded-lg">
             ctrl
-          </kbd>{" "}
-          +{" "}
+          </kbd>{' '}
+          +{' '}
           <kbd className="px-2 py-1.5 text-xs font-semibold text-gray-800 bg-gray-100 border border-gray-200 rounded-lg">
             B
-          </kbd>{" "}
+          </kbd>{' '}
           to toggle the sidebar in-game.
         </p>
       </footer>

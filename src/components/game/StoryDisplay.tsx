@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef } from 'react';
 
 type StoryDisplayProps = {
   story: string[];
@@ -11,7 +11,10 @@ export default function StoryDisplay({ story }: StoryDisplayProps) {
 
   useEffect(() => {
     if (lastStoryElementRef.current) {
-      lastStoryElementRef.current.scrollIntoView({ behavior: 'smooth', block: 'end' });
+      lastStoryElementRef.current.scrollIntoView({
+        behavior: 'smooth',
+        block: 'end',
+      });
     }
   }, [story]);
 

@@ -11,15 +11,15 @@ export type Character = {
 };
 
 export type GameItem = {
-    id: string;
-    name: string;
-    ascii: string;
-    quantity: number;
-    description: string;
-}
+  id: string;
+  name: string;
+  ascii: string;
+  quantity: number;
+  description: string;
+};
 
 export type Location = {
-    id: string;
-    name: string;
-    description: string;
-}
+  id: string;
+  name: string;
+  description: string;
+};

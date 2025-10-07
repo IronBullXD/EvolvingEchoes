@@ -1,4 +1,3 @@
-
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { Character } from '@/lib/game-types';
 
@@ -25,9 +24,10 @@ const characterSlice = createSlice({
     },
     setLoading: (state, action: PayloadAction<boolean>) => {
       state.isLoading = action.payload;
-    }
+    },
   },
 });
 
-export const { setCharacter, clearCharacter, setLoading } = characterSlice.actions;
+export const { setCharacter, clearCharacter, setLoading } =
+  characterSlice.actions;
 export default characterSlice.reducer;
