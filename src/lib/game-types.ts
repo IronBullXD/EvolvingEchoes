@@ -14,6 +14,7 @@ export type Character = {
 export type ItemType =
   | 'weapon'
   | 'head'
+  | 'shoulders'
   | 'torso'
   | 'hands'
   | 'legs'
