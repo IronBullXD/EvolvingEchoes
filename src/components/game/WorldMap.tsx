@@ -1,5 +1,9 @@
+
+'use client';
+
 import type { Location } from '@/lib/game-types';
 import { Button } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
 import { Map, Compass } from 'lucide-react';
 
 type WorldMapProps = {
@@ -19,9 +23,7 @@ export default function WorldMap({
       </div>
       <div data-sidebar="group-content" className="mt-2 flex flex-col gap-1">
         <div className="aspect-square w-full bg-muted rounded-md flex items-center justify-center mb-2">
-          <p className="text-muted-foreground text-center text-xs">
-            Map coming soon!
-          </p>
+          <Map className="w-1/2 h-1/2 text-muted-foreground" />
         </div>
         {locations.map((loc) => (
           <Button

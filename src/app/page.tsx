@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -30,14 +31,19 @@ export default function Home() {
             choices.
           </p>
         </header>
-        <Link href="/character-creation">
-          <Button
-            size="lg"
-            className="text-lg px-8 py-6 shadow-2xl transition-transform hover:scale-105"
-          >
-            Begin Your Journey <ArrowRight className="ml-2 h-5 w-5" />
-          </Button>
-        </Link>
+
+        <div className="relative group">
+          <div className="absolute -inset-0.5 bg-gradient-to-r from-primary to-accent rounded-lg blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
+          <Link href="/character-creation">
+            <Button
+              size="lg"
+              className="relative text-lg px-8 py-6 shadow-2xl transition-transform hover:scale-105 bg-background/80 hover:bg-background/90 text-foreground"
+            >
+              Begin Your Journey <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+            </Button>
+          </Link>
+        </div>
+
       </div>
       <footer className="absolute bottom-4 text-center text-foreground/50 z-20 text-sm">
         <p>
