@@ -30,12 +30,24 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
+import {
   LogOut,
   Save,
   FolderOpen,
   Trash2,
   Loader2,
   Archive,
+  Home,
 } from 'lucide-react';
 import CharacterStatus from '@/components/game/CharacterStatus';
 import Inventory from '@/components/game/Inventory';
@@ -52,7 +64,7 @@ import EquipmentPanel from '@/components/game/EquipmentPanel';
 export default function PlayPage() {
   const router = useRouter();
   const store = useAppStore();
-  const dispatch = useAppDispatch();
+  const dispatch = useAppAppDispatch();
   const { data: character, isLoading: isCharacterLoading } = useAppSelector(
     (state) => state.character,
   );
@@ -171,8 +183,7 @@ export default function PlayPage() {
     });
   };
 
-  const handleLogout = () => {
-    localStorage.removeItem('character');
+  const handleExit = () => {
     router.push('/');
   };
 
@@ -258,21 +269,36 @@ export default function PlayPage() {
             <FolderOpen className="mr-2 h-4 w-4" />
             <span>Load Game</span>
           </Button>
-          <Button
-            variant="destructive"
-            onClick={handleReset}
-            disabled={isGameLoading}
-          >
-            <Trash2 className="mr-2 h-4 w-4" />
-            <span>Reset Progress</span>
-          </Button>
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button variant="destructive" disabled={isGameLoading}>
+                <Trash2 className="mr-2 h-4 w-4" />
+                <span>Reset Progress</span>
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  This action cannot be undone. This will permanently delete
+                  your character and all saved game data.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogAction onClick={handleReset}>
+                  Yes, reset everything
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
           <Button
             variant="ghost"
-            onClick={handleLogout}
+            onClick={handleExit}
             className="w-full justify-start"
           >
-            <LogOut className="mr-2 h-4 w-4" />
-            <span>End Journey</span>
+            <Home className="mr-2 h-4 w-4" />
+            <span>Exit to Main Menu</span>
           </Button>
         </SidebarFooter>
       </Sidebar>
@@ -299,3 +325,4 @@ export default function PlayPage() {
     </SidebarProvider>
   );
 }
+    
