@@ -21,7 +21,22 @@ import {
   SidebarSeparator,
 } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
-import { LogOut, Save, FolderOpen, Trash2, Loader2 } from 'lucide-react';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
+import {
+  LogOut,
+  Save,
+  FolderOpen,
+  Trash2,
+  Loader2,
+  Archive,
+} from 'lucide-react';
 import CharacterStatus from '@/components/game/CharacterStatus';
 import Inventory from '@/components/game/Inventory';
 import WorldMap from '@/components/game/WorldMap';
@@ -185,7 +200,25 @@ export default function PlayPage() {
         <SidebarContent className="custom-scrollbar">
           <CharacterStatus character={character} />
           <SidebarSeparator />
-          <Inventory items={initialInventory} />
+          <div className="p-2">
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button variant="outline" className="w-full justify-start">
+                  <Archive className="mr-2 h-4 w-4" />
+                  <span>Inventory</span>
+                </Button>
+              </DialogTrigger>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>Inventory</DialogTitle>
+                  <DialogDescription>
+                    The items you carry on your journey.
+                  </DialogDescription>
+                </DialogHeader>
+                <Inventory items={initialInventory} />
+              </DialogContent>
+            </Dialog>
+          </div>
           <SidebarSeparator />
           <WorldMap
             locations={locations}
@@ -195,15 +228,27 @@ export default function PlayPage() {
           />
         </SidebarContent>
         <SidebarFooter className="grid grid-cols-1 gap-2">
-          <Button variant="outline" onClick={handleSave} disabled={isGameLoading}>
+          <Button
+            variant="outline"
+            onClick={handleSave}
+            disabled={isGameLoading}
+          >
             <Save className="mr-2 h-4 w-4" />
             <span>Save Game</span>
           </Button>
-          <Button variant="outline" onClick={handleLoad} disabled={isGameLoading}>
+          <Button
+            variant="outline"
+            onClick={handleLoad}
+            disabled={isGameLoading}
+          >
             <FolderOpen className="mr-2 h-4 w-4" />
             <span>Load Game</span>
           </Button>
-          <Button variant="destructive" onClick={handleReset} disabled={isGameLoading}>
+          <Button
+            variant="destructive"
+            onClick={handleReset}
+            disabled={isGameLoading}
+          >
             <Trash2 className="mr-2 h-4 w-4" />
             <span>Reset Progress</span>
           </Button>
@@ -230,7 +275,9 @@ export default function PlayPage() {
           <div className="absolute inset-0 bg-background/50 backdrop-blur-sm z-50 flex items-center justify-center">
             <div className="flex items-center space-x-2 text-foreground">
               <Loader2 className="h-6 w-6 animate-spin" />
-              <span className="text-lg font-medium">The world is changing...</span>
+              <span className="text-lg font-medium">
+                The world is changing...
+              </span>
             </div>
           </div>
         )}
