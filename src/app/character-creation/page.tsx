@@ -269,9 +269,11 @@ export default function CharacterCreationPage() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="w-full">
-                Begin Your Journey
-              </Button>
+              <div className="flex justify-center">
+                <Button type="submit">
+                  Begin Your Journey
+                </Button>
+              </div>
             </form>
           </Form>
         </CardContent>
