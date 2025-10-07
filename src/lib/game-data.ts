@@ -26,6 +26,30 @@ export const originStories = [
     description:
       'You grew up in the alleys of a sprawling city, surviving on your wits and nimble fingers.',
   },
+  {
+    id: 'disgraced_noble',
+    title: 'Disgraced Noble',
+    description:
+      'Exiled from your family, you carry a name that is both a blessing and a curse, seeking to reclaim your honor or forge a new destiny.',
+  },
+  {
+    id: 'village_healer',
+    title: 'Village Healer',
+    description:
+      'You were the heart of your small village, using ancient remedies to mend the sick, until a great tragedy forced you onto a new path.',
+  },
+  {
+    id: 'retired_gladiator',
+    title: 'Retired Gladiator',
+    description:
+      'The roar of the crowd was once your world. Now you seek a different kind of glory, one that lasts longer than a fleeting victory.',
+  },
+  {
+    id: 'mysterious_nomad',
+    title: 'Mysterious Nomad',
+    description:
+      "You've wandered the lands for as long as you can remember, your past an enigma even to yourself, with only the road as your companion.",
+  },
 ];
 
 export const characterClasses = [
