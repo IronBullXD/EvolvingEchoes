@@ -1,15 +1,15 @@
 
 'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import type { Character, GameItem } from '@/lib/game-types';
+import type { Character } from '@/lib/game-types';
 import { useAppDispatch, useAppSelector, useAppStore } from '@/store/hooks';
 import {
   setCharacter,
   setLoading as setCharacterLoading,
 } from '@/store/features/characterSlice';
-import { addStoryMessage, setStory } from '@/store/features/storySlice';
+import { makeChoice } from '@/store/features/storySlice';
 import { saveGameState, loadGameState, deleteGameState } from '@/lib/save-load';
 import {
   SidebarProvider,
@@ -63,8 +63,6 @@ import {
   characterClasses,
 } from '@/lib/game-data';
 import { useToast } from '@/hooks/use-toast';
-import { generateGameUpdate } from '@/ai/flows/game-flow';
-import type { GameState } from '@/ai/flows/game-schemas';
 import EquipmentPanel from '@/components/game/EquipmentPanel';
 
 export default function PlayPage() {
@@ -74,48 +72,17 @@ export default function PlayPage() {
   const { data: character, isLoading: isCharacterLoading } = useAppSelector(
     (state) => state.character,
   );
-  const story = useAppSelector((state) => state.story.messages);
+  const { currentText, choices, history } = useAppSelector((state) => state.story);
   const { toast } = useToast();
-  const [actions, setActions] = useState<string[]>([]);
   const [isGameLoading, setGameLoading] = useState(true);
 
   // TODO: Replace with a real inventory system
   const inventoryItems = initialInventory.filter((i) => i.type !== 'weapon');
   const equippedItems = initialInventory.filter((i) => i.type === 'weapon');
 
-  const handleAction = useCallback(
-    async (actionText: string) => {
-      if (!character) return;
-      setGameLoading(true);
-
-      dispatch(addStoryMessage(`> ${actionText}`));
-
-      const currentState: GameState = {
-        character,
-        story: store.getState().story.messages.slice(-5), // Send last 5 messages
-        playerAction: actionText,
-      };
-
-      try {
-        const update = await generateGameUpdate(currentState);
-        dispatch(addStoryMessage(update.story));
-        setActions(update.actions);
-      } catch (error) {
-        console.error('AI update failed:', error);
-        toast({
-          title: 'The threads of fate are tangled.',
-          description:
-            'The connection to the story wavered. Please try again.',
-          variant: 'destructive',
-        });
-        // Restore previous actions on failure
-        setActions(actions);
-      } finally {
-        setGameLoading(false);
-      }
-    },
-    [character, dispatch, store, toast, actions],
-  );
+  const handleAction = (choice: string) => {
+    dispatch(makeChoice(choice));
+  };
 
   useEffect(() => {
     const characterData = localStorage.getItem('character');
@@ -143,21 +110,6 @@ export default function PlayPage() {
           characterClass?.resourceColor || 'hsl(var(--chart-2))',
       };
       dispatch(setCharacter(newCharacter));
-
-      const welcomeMessage = `Your journey as ${newCharacter.name}, the ${
-        origin?.title || 'Wanderer'
-      } ${
-        newCharacter.class
-      }, begins. The air is thick with untold stories. What will you do first?`;
-      dispatch(setStory([welcomeMessage]));
-
-      setActions([
-        'Survey your surroundings',
-        'Check your pulse',
-        'Think about your past',
-        'Take a step forward',
-      ]);
-
       setGameLoading(false);
       dispatch(setCharacterLoading(false));
     }
@@ -176,13 +128,12 @@ export default function PlayPage() {
     const loadedState = await loadGameState();
     if (loadedState) {
       dispatch(setCharacter(loadedState.character.data!));
-      dispatch(setStory(loadedState.story.messages));
+      // This is a simplified load, you might need to dispatch more actions
+      // to fully restore the story state from your new story slice
       toast({
         title: 'Game Loaded',
         description: 'Your progress has been restored.',
       });
-      // A simple way to get new actions after loading
-      handleAction('I take a moment to re-assess the situation.');
     } else {
       toast({
         title: 'Load Failed',
@@ -310,7 +261,7 @@ export default function PlayPage() {
                 </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
-          </AlertDialog>
+          </AlertDialog>.
           <Button
             variant="ghost"
             onClick={handleExit}
@@ -323,10 +274,15 @@ export default function PlayPage() {
       </Sidebar>
       <SidebarInset>
         <div className="flex flex-col h-full p-4 md:p-8">
-          <StoryDisplay story={story} />
+          <StoryDisplay story={history} />
           <ActionPanel
-            actions={actions}
-            onAction={handleAction}
+            actions={choices.map(c => c.text)}
+            onAction={(action) => {
+              const choice = choices.find(c => c.text === action);
+              if (choice) {
+                handleAction(choice.next);
+              }
+            }}
             isLoading={isGameLoading}
           />
         </div>
