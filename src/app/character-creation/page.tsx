@@ -1,7 +1,7 @@
 
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -35,6 +35,15 @@ import {
 import { characterClasses, originStories } from '@/lib/game-data';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
+import {
+  Carousel,
+  CarouselApi,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel';
+import { cn } from '@/lib/utils';
 
 const formSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters.'),
@@ -58,6 +67,33 @@ export default function CharacterCreationPage() {
       gender: 'female',
     },
   });
+
+  const [api, setApi] = useState<CarouselApi>();
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    if (!api) {
+      return;
+    }
+
+    setCurrent(api.selectedScrollSnap());
+    if (originStories.length > 0) {
+      form.setValue('origin', originStories[0].id);
+    }
+
+
+    const onSelect = () => {
+      const selectedIndex = api.selectedScrollSnap();
+      setCurrent(selectedIndex);
+      form.setValue('origin', originStories[selectedIndex].id);
+    };
+
+    api.on('select', onSelect);
+
+    return () => {
+      api.off('select', onSelect);
+    };
+  }, [api, form]);
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     localStorage.setItem('character', JSON.stringify(values));
@@ -161,45 +197,43 @@ export default function CharacterCreationPage() {
                 control={form.control}
                 name="origin"
                 render={({ field }) => (
-                  <FormItem className="space-y-3">
+                  <FormItem>
                     <FormLabel>Origin</FormLabel>
-                    <FormDescription>
+                     <FormDescription>
                       Your origin determines your starting point in the world.
                     </FormDescription>
-                    <FormControl>
-                      <RadioGroup
-                        onValueChange={field.onChange}
-                        defaultValue={field.value}
-                        className="space-y-4"
-                      >
-                        {originStories.map((origin) => (
-                          <FormItem key={origin.id}>
-                            <Label
-                              className={`flex items-start space-x-4 rounded-md border p-4 transition-colors hover:bg-accent hover:text-accent-foreground ${
-                                field.value === origin.id
-                                  ? 'bg-accent text-accent-foreground border-primary'
-                                  : 'border-border'
-                              }`}
-                            >
-                              <FormControl>
-                                <RadioGroupItem
-                                  value={origin.id}
-                                  className="mt-1"
-                                />
-                              </FormControl>
-                              <div className="flex-1 space-y-1">
-                                <span className="font-semibold">
-                                  {origin.title}
-                                </span>
-                                <p className="text-sm text-muted-foreground">
-                                  {origin.description}
-                                </p>
-                              </div>
-                            </Label>
-                          </FormItem>
+                    <Carousel setApi={setApi} className="w-full">
+                      <CarouselContent>
+                        {originStories.map((origin, index) => (
+                          <CarouselItem
+                            key={origin.id}
+                            className="basis-full"
+                          >
+                            <div className="p-1">
+                              <Card
+                                className={cn(
+                                  'transition-all',
+                                  current === index
+                                    ? 'border-primary'
+                                    : 'border-border',
+                                )}
+                              >
+                                <CardContent className="flex flex-col items-center justify-center p-6 space-y-2">
+                                  <span className="text-lg font-semibold">
+                                    {origin.title}
+                                  </span>
+                                  <p className="text-sm text-center text-muted-foreground">
+                                    {origin.description}
+                                  </p>
+                                </CardContent>
+                              </Card>
+                            </div>
+                          </CarouselItem>
                         ))}
-                      </RadioGroup>
-                    </FormControl>
+                      </CarouselContent>
+                      <CarouselPrevious className="ml-4" />
+                      <CarouselNext className="mr-4" />
+                    </Carousel>
                     <FormMessage />
                   </FormItem>
                 )}
