@@ -1,3 +1,4 @@
+
 export type Character = {
   name: string;
   gender: 'male' | 'female' | 'non-binary';
@@ -10,12 +11,17 @@ export type Character = {
   level: number;
 };
 
-export type ItemType = 'weapon' | 'armor' | 'accessory' | 'consumable' | 'currency' | 'key';
+export type ItemType =
+  | 'weapon'
+  | 'armor'
+  | 'accessory'
+  | 'consumable'
+  | 'currency'
+  | 'key';
 
 export type GameItem = {
   id: string;
   name: string;
-  ascii: string;
   quantity: number;
   description: string;
   type: ItemType;

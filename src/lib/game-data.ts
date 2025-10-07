@@ -54,7 +54,6 @@ export const initialInventory: GameItem[] = [
   {
     id: 'health_potion',
     name: 'Health Potion',
-    ascii: '[+]',
     quantity: 3,
     description: 'Restores a small amount of health.',
     type: 'consumable',
@@ -62,7 +61,6 @@ export const initialInventory: GameItem[] = [
   {
     id: 'rusty_sword',
     name: 'Rusty Sword',
-    ascii: 'o==>-',
     quantity: 1,
     description: 'A sword well past its prime.',
     type: 'weapon',
@@ -70,7 +68,6 @@ export const initialInventory: GameItem[] = [
   {
     id: 'gold_coins',
     name: 'Gold Coins',
-    ascii: '($)',
     quantity: 10,
     description: 'Shiny currency.',
     type: 'currency',

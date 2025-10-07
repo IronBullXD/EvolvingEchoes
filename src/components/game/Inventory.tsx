@@ -5,9 +5,18 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
+import { Gem, HeartPulse, Key, Sword, Coins } from 'lucide-react';
 
 type InventoryProps = {
   items: GameItem[];
+};
+
+const itemIcons: { [key: string]: React.ReactNode } = {
+  consumable: <HeartPulse className="h-6 w-6 text-red-400" />,
+  weapon: <Sword className="h-6 w-6 text-blue-400" />,
+  currency: <Coins className="h-6 w-6 text-yellow-400" />,
+  key: <Key className="h-6 w-6 text-gray-400" />,
+  default: <Gem className="h-6 w-6 text-purple-400" />,
 };
 
 export default function Inventory({ items }: InventoryProps) {
@@ -26,9 +35,9 @@ export default function Inventory({ items }: InventoryProps) {
               <Tooltip key={item.id} delayDuration={0}>
                 <TooltipTrigger asChild>
                   <div className="relative aspect-square flex items-center justify-center bg-muted/50 rounded-md hover:bg-muted cursor-pointer transition-colors">
-                    <span className="text-2xl font-code select-none">
-                      {item.ascii}
-                    </span>
+                    <div className="text-2xl font-code select-none">
+                       {itemIcons[item.type] || itemIcons.default}
+                    </div>
                     {item.quantity > 1 && (
                       <span className="absolute bottom-1 right-1 text-xs font-bold bg-background/70 px-1.5 py-0.5 rounded-full">
                         {item.quantity}

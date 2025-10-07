@@ -5,17 +5,24 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
-import { Shield } from 'lucide-react';
+import { Shield, Sword, Gem, HeartPulse } from 'lucide-react';
 
 type EquipmentPanelProps = {
   items: GameItem[];
 };
 
 const equipmentSlots = [
-  { id: 'weapon', name: 'Weapon' },
-  { id: 'armor', name: 'Armor' },
-  { id: 'accessory', name: 'Accessory' },
+  { id: 'weapon', name: 'Weapon', icon: <Sword className="h-6 w-6" /> },
+  { id: 'armor', name: 'Armor', icon: <Shield className="h-6 w-6" /> },
+  { id: 'accessory', name: 'Accessory', icon: <Gem className="h-6 w-6" /> },
 ];
+
+const itemIcons: { [key: string]: React.ReactNode } = {
+  weapon: <Sword className="h-8 w-8" />,
+  armor: <Shield className="h-8 w-8" />,
+  accessory: <Gem className="h-8 w-8" />,
+  default: <HeartPulse className="h-8 w-8" />,
+};
 
 export default function EquipmentPanel({ items }: EquipmentPanelProps) {
   return (
@@ -33,9 +40,9 @@ export default function EquipmentPanel({ items }: EquipmentPanelProps) {
                   <Tooltip delayDuration={0}>
                     <TooltipTrigger asChild>
                       <div className="relative flex h-16 w-16 items-center justify-center bg-muted/50 rounded-md hover:bg-muted cursor-pointer transition-colors">
-                        <span className="text-2xl font-code select-none">
-                          {equippedItem.ascii}
-                        </span>
+                        <div className="text-2xl font-code select-none">
+                          {itemIcons[equippedItem.type] || itemIcons.default}
+                        </div>
                       </div>
                     </TooltipTrigger>
                     <TooltipContent>
@@ -45,7 +52,7 @@ export default function EquipmentPanel({ items }: EquipmentPanelProps) {
                   </Tooltip>
                 ) : (
                   <div className="flex h-16 w-16 items-center justify-center bg-muted/20 rounded-md border-2 border-dashed">
-                    <Shield className="h-6 w-6 text-muted-foreground/50" />
+                    <div className="text-muted-foreground/50">{slot.icon}</div>
                   </div>
                 )}
               </div>
