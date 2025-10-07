@@ -1,3 +1,4 @@
+
 import type { GameItem, Location } from './game-types';
 
 export const originStories = [
@@ -24,6 +25,51 @@ export const originStories = [
     title: 'Cunning Street Urchin',
     description:
       'You grew up in the alleys of a sprawling city, surviving on your wits and nimble fingers.',
+  },
+];
+
+export const characterClasses = [
+  {
+    id: 'warrior',
+    name: 'Warrior',
+    description: 'A master of martial combat, skilled with a variety of weapons.',
+  },
+  {
+    id: 'mage',
+    name: 'Mage',
+    description: 'A wielder of powerful arcane magic, shaping reality itself.',
+  },
+  {
+    id: 'rogue',
+    name: 'Rogue',
+    description: 'A master of stealth, subtlety, and precision strikes.',
+  },
+  {
+    id: 'ranger',
+    name: 'Ranger',
+    description: 'A skilled archer and survivalist, at home in the wilds.',
+  },
+  {
+    id: 'cleric',
+    name: 'Cleric',
+    description: 'A divine agent, wielding holy power to heal and protect.',
+  },
+  {
+    id: 'barbarian',
+    name: 'Barbarian',
+    description: 'A ferocious warrior who draws strength from primal rage.',
+  },
+  {
+    id: 'warlock',
+    name: 'Warlock',
+    description:
+      'A spellcaster who derives power from a pact with an otherworldly being.',
+  },
+  {
+    id: 'bard',
+    name: 'Bard',
+    description:
+      'A charismatic performer whose music and words hold magical power.',
   },
 ];
 

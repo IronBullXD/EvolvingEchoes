@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
@@ -41,13 +42,13 @@ import {
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
 import {
+  Home,
   LogOut,
   Save,
   FolderOpen,
   Trash2,
   Loader2,
   Archive,
-  Home,
 } from 'lucide-react';
 import CharacterStatus from '@/components/game/CharacterStatus';
 import Inventory from '@/components/game/Inventory';
@@ -55,7 +56,12 @@ import WorldMap from '@/components/game/WorldMap';
 import StoryDisplay from '@/components/game/StoryDisplay';
 import ActionPanel from '@/components/game/ActionPanel';
 import { Skeleton } from '@/components/ui/skeleton';
-import { originStories, initialInventory, locations } from '@/lib/game-data';
+import {
+  originStories,
+  initialInventory,
+  locations,
+  characterClasses,
+} from '@/lib/game-data';
 import { useToast } from '@/hooks/use-toast';
 import { generateGameUpdate } from '@/ai/flows/game-flow';
 import type { GameState } from '@/ai/flows/game-schemas';
@@ -118,10 +124,13 @@ export default function PlayPage() {
     } else if (!character) {
       const parsedData = JSON.parse(characterData);
       const origin = originStories.find((o) => o.id === parsedData.origin);
+      const characterClass = characterClasses.find(
+        (c) => c.id === parsedData.class,
+      );
 
       const newCharacter: Character = {
         ...parsedData,
-        class: 'Novice',
+        class: characterClass?.name || 'Novice',
         hp: 100,
         maxHp: 100,
         xp: 0,
@@ -129,7 +138,11 @@ export default function PlayPage() {
       };
       dispatch(setCharacter(newCharacter));
 
-      const welcomeMessage = `Your journey as ${newCharacter.name}, the ${origin?.title || 'Wanderer'}, begins. The air is thick with untold stories. What will you do first?`;
+      const welcomeMessage = `Your journey as ${newCharacter.name}, the ${
+        origin?.title || 'Wanderer'
+      } ${
+        newCharacter.class
+      }, begins. The air is thick with untold stories. What will you do first?`;
       dispatch(setStory([welcomeMessage]));
 
       setActions([

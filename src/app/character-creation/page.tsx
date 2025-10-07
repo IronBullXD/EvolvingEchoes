@@ -1,3 +1,4 @@
+
 'use client';
 
 import React from 'react';
@@ -31,13 +32,16 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { originStories } from '@/lib/game-data';
+import { characterClasses, originStories } from '@/lib/game-data';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 const formSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters.'),
   gender: z.enum(['male', 'female'], {
     required_error: 'Please select a gender.',
+  }),
+  class: z.string({
+    required_error: 'Please select a class for your character.',
   }),
   origin: z.string({
     required_error: 'Please select an origin for your character.',
@@ -115,6 +119,39 @@ export default function CharacterCreationPage() {
                         </FormItem>
                       </RadioGroup>
                     </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="class"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Class</FormLabel>
+                    <Select
+                      onValueChange={field.onChange}
+                      defaultValue={field.value}
+                    >
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select your class" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {characterClasses.map((characterClass) => (
+                          <SelectItem
+                            key={characterClass.id}
+                            value={characterClass.id}
+                          >
+                            {characterClass.name}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <FormDescription>
+                      Your class defines your abilities and role in the world.
+                    </FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
