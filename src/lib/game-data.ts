@@ -130,6 +130,11 @@ export const characterClasses = [
     description: 'A weaver of words and music, the Bard inspires allies with heroic tales and demoralizes enemies with cutting wit. Their magic is as versatile as their repertoire.',
   },
   {
+    id: 'paladin',
+    name: 'Paladin',
+    description: 'A holy warrior bound by an oath to smite evil and protect the innocent. The Paladin is a beacon of hope, combining martial prowess with divine magic.',
+  },
+  {
     id: 'chronomancer',
     name: 'Chronomancer',
     description: 'An esoteric spellcaster who peers into the streams of time. The Chronomancer can subtly bend moments, glimpse potential futures, and exploit temporal paradoxes in battle.',
