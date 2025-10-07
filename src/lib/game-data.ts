@@ -50,6 +50,42 @@ export const originStories = [
     description:
       "You've wandered the lands for as long as you can remember, your past an enigma even to yourself, with only the road as your companion.",
   },
+  {
+    id: 'amnesiac_wanderer',
+    title: 'Amnesiac Wanderer',
+    description:
+      'Found with no memory of your past, you carry only a strange token and a sense of profound loss. Your journey is one of self-discovery.',
+  },
+  {
+    id: 'failed_prophet',
+    title: 'Failed Prophet',
+    description:
+      'You once spoke of a grand future that never came to pass, earning you scorn and exile. Now you seek the true meaning of your visions.',
+  },
+  {
+    id: 'runaway_apprentice',
+    title: 'Runaway Apprentice',
+    description:
+      'You fled a demanding and cruel master, taking with you a fragment of their knowledge. You now seek to use it for your own purposes.',
+  },
+  {
+    id: 'cursed_bloodline',
+    title: 'Cursed Bloodline',
+    description:
+      'A dark legacy flows through your veins, granting you strange abilities but also attracting unwanted attention. You fight to control your destiny.',
+  },
+  {
+    id: 'guild_artisan',
+    title: 'Guild Artisan',
+    description:
+      'You were once a master of your craft, but a thirst for adventure led you to trade your tools for a sword. Your skills may still prove useful.',
+  },
+  {
+    id: 'shadowy_spy',
+    title: 'Shadowy Spy',
+    description:
+      'You once moved through the world of secrets and whispers, an agent for a power you no longer serve. Now, you work for yourself.',
+  },
 ];
 
 export const characterClasses = [
