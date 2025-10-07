@@ -64,7 +64,7 @@ import EquipmentPanel from '@/components/game/EquipmentPanel';
 export default function PlayPage() {
   const router = useRouter();
   const store = useAppStore();
-  const dispatch = useAppAppDispatch();
+  const dispatch = useAppDispatch();
   const { data: character, isLoading: isCharacterLoading } = useAppSelector(
     (state) => state.character,
   );
@@ -325,4 +325,3 @@ export default function PlayPage() {
     </SidebarProvider>
   );
 }
-    
