@@ -1,6 +1,8 @@
+
 import type { Character } from '@/lib/game-types';
 import { User, Heart, Shield, Star } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
+import { cn } from '@/lib/utils';
 
 type CharacterStatusProps = {
   character: Character;
@@ -8,7 +10,7 @@ type CharacterStatusProps = {
 
 export default function CharacterStatus({ character }: CharacterStatusProps) {
   const hpPercentage = (character.hp / character.maxHp) * 100;
-  const xpPercentage = (character.xp % 100);
+  const xpPercentage = character.xp % 100;
   const resourcePercentage = (character.resource / character.maxResource) * 100;
 
   return (
@@ -33,27 +35,45 @@ export default function CharacterStatus({ character }: CharacterStatusProps) {
         <div className="space-y-3">
           <div className="space-y-1">
             <div className="flex items-center justify-between text-xs text-muted-foreground">
-              <span className="flex items-center gap-1.5">
-                <Heart className="w-3 h-3 text-red-500" />
+              <span
+                className="flex items-center gap-1.5"
+                style={{ color: character.hpColor }}
+              >
+                <Heart className="w-3 h-3" />
                 HP
               </span>
               <span>
                 {character.hp} / {character.maxHp}
               </span>
             </div>
-            <Progress value={hpPercentage} className="h-2" />
+            <Progress
+              value={hpPercentage}
+              className="h-2"
+              style={{ '--color-indicator': character.hpColor } as React.CSSProperties}
+            />
           </div>
-           <div className="space-y-1">
+          <div className="space-y-1">
             <div className="flex items-center justify-between text-xs text-muted-foreground">
-              <span className="flex items-center gap-1.5">
-                <Shield className="w-3 h-3 text-blue-500" />
+              <span
+                className="flex items-center gap-1.5"
+                style={{ color: character.resourceColor }}
+              >
+                <Shield className="w-3 h-3" />
                 {character.resourceName}
               </span>
               <span>
                 {character.resource} / {character.maxResource}
               </span>
             </div>
-            <Progress value={resourcePercentage} className="h-2" />
+            <Progress
+              value={resourcePercentage}
+              className="h-2"
+              style={
+                {
+                  '--color-indicator': character.resourceColor,
+                } as React.CSSProperties
+              }
+            />
           </div>
           <div className="space-y-1">
             <div className="flex items-center justify-between text-xs text-muted-foreground">
@@ -66,7 +86,6 @@ export default function CharacterStatus({ character }: CharacterStatusProps) {
             <Progress value={xpPercentage} className="h-2" />
           </div>
         </div>
-
 
         <div className="space-y-2">
           <div className="flex items-center justify-between">
@@ -82,9 +101,7 @@ export default function CharacterStatus({ character }: CharacterStatusProps) {
             <span className="flex items-center gap-2 text-muted-foreground">
               <Star className="text-yellow-500 fill-current" /> Level
             </span>
-            <span>
-              {character.level}
-            </span>
+            <span>{character.level}</span>
           </div>
         </div>
       </div>

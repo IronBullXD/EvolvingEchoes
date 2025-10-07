@@ -138,6 +138,9 @@ export default function PlayPage() {
         resource: 100,
         maxResource: 100,
         resourceName: characterClass?.resource || 'Stamina',
+        hpColor: characterClass?.hpColor || 'hsl(var(--chart-1))',
+        resourceColor:
+          characterClass?.resourceColor || 'hsl(var(--chart-2))',
       };
       dispatch(setCharacter(newCharacter));
 

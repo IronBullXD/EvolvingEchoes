@@ -12,6 +12,8 @@ export type Character = {
   resource: number;
   maxResource: number;
   resourceName: string;
+  hpColor: string;
+  resourceColor: string;
 };
 
 export type ItemType =
