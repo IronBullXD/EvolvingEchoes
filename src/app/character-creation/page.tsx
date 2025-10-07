@@ -16,13 +16,6 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -68,32 +61,58 @@ export default function CharacterCreationPage() {
     },
   });
 
-  const [api, setApi] = useState<CarouselApi>();
-  const [current, setCurrent] = useState(0);
+  const [originApi, setOriginApi] = useState<CarouselApi>();
+  const [currentOrigin, setCurrentOrigin] = useState(0);
+
+  const [classApi, setClassApi] = useState<CarouselApi>();
+  const [currentClass, setCurrentClass] = useState(0);
 
   useEffect(() => {
-    if (!api) {
+    if (!originApi) {
       return;
     }
 
-    setCurrent(api.selectedScrollSnap());
+    setCurrentOrigin(originApi.selectedScrollSnap());
     if (originStories.length > 0) {
       form.setValue('origin', originStories[0].id);
     }
 
-
     const onSelect = () => {
-      const selectedIndex = api.selectedScrollSnap();
-      setCurrent(selectedIndex);
+      const selectedIndex = originApi.selectedScrollSnap();
+      setCurrentOrigin(selectedIndex);
       form.setValue('origin', originStories[selectedIndex].id);
     };
 
-    api.on('select', onSelect);
+    originApi.on('select', onSelect);
 
     return () => {
-      api.off('select', onSelect);
+      originApi.off('select', onSelect);
     };
-  }, [api, form]);
+  }, [originApi, form]);
+
+  useEffect(() => {
+    if (!classApi) {
+      return;
+    }
+
+    setCurrentClass(classApi.selectedScrollSnap());
+    if (characterClasses.length > 0) {
+      form.setValue('class', characterClasses[0].id);
+    }
+
+    const onSelect = () => {
+      const selectedIndex = classApi.selectedScrollSnap();
+      setCurrentClass(selectedIndex);
+      form.setValue('class', characterClasses[selectedIndex].id);
+    };
+
+    classApi.on('select', onSelect);
+
+    return () => {
+      classApi.off('select', onSelect);
+    };
+  }, [classApi, form]);
+
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     localStorage.setItem('character', JSON.stringify(values));
@@ -166,29 +185,41 @@ export default function CharacterCreationPage() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Class</FormLabel>
-                    <Select
-                      onValueChange={field.onChange}
-                      defaultValue={field.value}
-                    >
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select your class" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        {characterClasses.map((characterClass) => (
-                          <SelectItem
-                            key={characterClass.id}
-                            value={characterClass.id}
-                          >
-                            {characterClass.name}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
                     <FormDescription>
                       Your class defines your abilities and role in the world.
                     </FormDescription>
+                    <Carousel setApi={setClassApi} className="w-full">
+                      <CarouselContent>
+                        {characterClasses.map((characterClass, index) => (
+                          <CarouselItem
+                            key={characterClass.id}
+                            className="basis-full"
+                          >
+                            <div className="p-1">
+                              <Card
+                                className={cn(
+                                  'transition-all',
+                                  currentClass === index
+                                    ? 'border-primary'
+                                    : 'border-border',
+                                )}
+                              >
+                                <CardContent className="flex flex-col items-center justify-center p-6 space-y-2">
+                                  <span className="text-lg font-semibold">
+                                    {characterClass.name}
+                                  </span>
+                                  <p className="text-sm text-center text-muted-foreground">
+                                    {characterClass.description}
+                                  </p>
+                                </CardContent>
+                              </Card>
+                            </div>
+                          </CarouselItem>
+                        ))}
+                      </CarouselContent>
+                      <CarouselPrevious type="button" className="ml-4" />
+                      <CarouselNext type="button" className="mr-4" />
+                    </Carousel>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -202,7 +233,7 @@ export default function CharacterCreationPage() {
                      <FormDescription>
                       Your origin determines your starting point in the world.
                     </FormDescription>
-                    <Carousel setApi={setApi} className="w-full">
+                    <Carousel setApi={setOriginApi} className="w-full">
                       <CarouselContent>
                         {originStories.map((origin, index) => (
                           <CarouselItem
@@ -213,7 +244,7 @@ export default function CharacterCreationPage() {
                               <Card
                                 className={cn(
                                   'transition-all',
-                                  current === index
+                                  currentOrigin === index
                                     ? 'border-primary'
                                     : 'border-border',
                                 )}
