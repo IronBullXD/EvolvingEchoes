@@ -92,44 +92,42 @@ export const characterClasses = [
   {
     id: 'warrior',
     name: 'Warrior',
-    description: 'A master of martial combat, skilled with a variety of weapons.',
+    description: 'A disciplined master of arms and armor, the Warrior stands as a bulwark on the battlefield, protecting allies and felling foes with unmatched martial prowess.',
   },
   {
     id: 'mage',
     name: 'Mage',
-    description: 'A wielder of powerful arcane magic, shaping reality itself.',
+    description: 'A student of the arcane, the Mage manipulates the fundamental forces of reality, weaving powerful spells to incinerate enemies and control the elements.',
   },
   {
     id: 'rogue',
     name: 'Rogue',
-    description: 'A master of stealth, subtlety, and precision strikes.',
+    description: 'A master of shadows and subtlety, the Rogue strikes from the darkness with deadly precision, using cunning traps and debilitating poisons to gain the upper hand.',
   },
   {
     id: 'ranger',
     name: 'Ranger',
-    description: 'A skilled archer and survivalist, at home in the wilds.',
+    description: 'A peerless hunter and survivalist, the Ranger is one with the wild. They command the loyalty of beasts and strike from afar with unerring accuracy.',
   },
   {
     id: 'cleric',
     name: 'Cleric',
-    description: 'A divine agent, wielding holy power to heal and protect.',
+    description: 'A conduit of divine power, the Cleric can mend grievous wounds, banish undeath, and call upon holy wrath to smite those who oppose their faith.',
   },
   {
     id: 'barbarian',
     name: 'Barbarian',
-    description: 'A ferocious warrior who draws strength from primal rage.',
+    description: 'A fearsome combatant who channels primal fury into devastating attacks. The Barbarian thrives in the chaos of battle, shrugging off blows that would fell lesser warriors.',
   },
   {
     id: 'warlock',
     name: 'Warlock',
-    description:
-      'A spellcaster who derives power from a pact with an otherworldly being.',
+    description: 'Bound by a pact to an otherworldly patron, the Warlock wields eldritch power that is both a gift and a curse, bending forbidden magic to their will.',
   },
   {
     id: 'bard',
     name: 'Bard',
-    description:
-      'A charismatic performer whose music and words hold magical power.',
+    description: 'A weaver of words and music, the Bard inspires allies with heroic tales and demoralizes enemies with cutting wit. Their magic is as versatile as their repertoire.',
   },
 ];
 
