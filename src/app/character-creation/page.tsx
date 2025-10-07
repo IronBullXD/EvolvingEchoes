@@ -141,7 +141,7 @@ export default function CharacterCreationPage() {
                       <FormItem>
                         <FormLabel className="text-lg">Character Name</FormLabel>
                         <FormControl>
-                          <Input placeholder="Elara" {...field} className="py-6 text-lg"/>
+                          <Input placeholder="Elara" {...field} className="py-6 text-lg max-w-sm"/>
                         </FormControl>
                         <FormDescription>
                           This is your character&apos;s name.
@@ -156,23 +156,23 @@ export default function CharacterCreationPage() {
                     render={({ field }) => (
                       <FormItem className="space-y-4">
                         <FormLabel className="text-lg">Gender</FormLabel>
-                        <FormControl>
+                         <FormControl>
                           <RadioGroup
                             onValueChange={field.onChange}
                             defaultValue={field.value}
-                            className="flex space-x-6"
+                            className="flex items-center space-x-6 pt-2"
                           >
                             <FormItem className="flex items-center space-x-3 space-y-0">
                               <FormControl>
                                 <RadioGroupItem value="female" id="female" />
                               </FormControl>
-                              <Label htmlFor="female" className="text-base cursor-pointer">Female</Label>
+                              <Label htmlFor="female" className="text-base font-normal cursor-pointer">Female</Label>
                             </FormItem>
                             <FormItem className="flex items-center space-x-3 space-y-0">
                               <FormControl>
                                 <RadioGroupItem value="male" id="male"/>
                               </FormControl>
-                              <Label htmlFor="male" className="text-base cursor-pointer">Male</Label>
+                              <Label htmlFor="male" className="text-base font-normal cursor-pointer">Male</Label>
                             </FormItem>
                           </RadioGroup>
                         </FormControl>
