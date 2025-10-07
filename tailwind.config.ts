@@ -93,6 +93,14 @@ export default {
           from: { opacity: '0', transform: 'translateY(10px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
         },
+        'ink-bleed': {
+          '0%': {
+            clipPath: 'circle(0% at 50% 50%)',
+          },
+          '100%': {
+            clipPath: 'circle(150% at 50% 50%)',
+          },
+        },
         tilt: {
           '0%, 50%, 100%': {
             transform: 'rotate(0deg)',
@@ -109,6 +117,7 @@ export default {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         'fade-in': 'fade-in 0.5s ease-out forwards',
+        'ink-bleed': 'ink-bleed 1.5s cubic-bezier(0.8, 0, 0.2, 1) forwards',
         'tilt': 'tilt 10s linear infinite',
       },
     },
