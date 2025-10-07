@@ -160,7 +160,7 @@ export default function CharacterCreationPage() {
                           <RadioGroup
                             onValueChange={field.onChange}
                             defaultValue={field.value}
-                            className="flex items-center space-x-6 pt-2"
+                            className="flex items-center space-x-4 pt-2"
                           >
                             <FormItem className="flex items-center space-x-3 space-y-0">
                               <FormControl>
