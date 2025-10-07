@@ -129,6 +129,26 @@ export const characterClasses = [
     name: 'Bard',
     description: 'A weaver of words and music, the Bard inspires allies with heroic tales and demoralizes enemies with cutting wit. Their magic is as versatile as their repertoire.',
   },
+  {
+    id: 'chronomancer',
+    name: 'Chronomancer',
+    description: 'An esoteric spellcaster who peers into the streams of time. The Chronomancer can subtly bend moments, glimpse potential futures, and exploit temporal paradoxes in battle.',
+  },
+  {
+    id: 'blood_knight',
+    name: 'Blood Knight',
+    description: 'A grim warrior who uses forbidden hemomancy to turn their own life force into a weapon. They can deliver devastating blows and withstand incredible punishment, at a great personal cost.',
+  },
+  {
+    id: 'dreamweaver',
+    name: 'Dreamweaver',
+    description: 'A psychic artist who shapes reality through illusions and mental projections. The Dreamweaver can create phantoms, manipulate emotions, and trap foes in waking nightmares.',
+  },
+  {
+    id: 'alchemist',
+    name: 'Alchemist',
+    description: 'A master of concoctions and contraptions. The Alchemist uses a satchel of volatile reagents and clever devices to control the battlefield with explosive results and potent elixirs.',
+  },
 ];
 
 export const locations: Location[] = [
