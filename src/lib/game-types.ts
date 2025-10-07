@@ -1,7 +1,7 @@
 
 export type Character = {
   name: string;
-  gender: 'male' | 'female' | 'non-binary';
+  gender: 'male' | 'female';
   origin: string;
   class: string;
   subclass?: string;

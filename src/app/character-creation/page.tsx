@@ -39,7 +39,7 @@ import { cn } from '@/lib/utils';
 
 const formSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters.'),
-  gender: z.enum(['male', 'female', 'non-binary'], {
+  gender: z.enum(['male', 'female'], {
     required_error: 'Please select a gender.',
   }),
   class: z.string({
@@ -56,7 +56,7 @@ export default function CharacterCreationPage() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: '',
-      gender: 'female',
+      gender: 'male',
     },
   });
 
@@ -164,21 +164,15 @@ export default function CharacterCreationPage() {
                           >
                             <FormItem className="flex items-center space-x-3 space-y-0">
                               <FormControl>
-                                <RadioGroupItem value="female" id="female" />
-                              </FormControl>
-                              <Label htmlFor="female" className="text-base font-normal cursor-pointer">Female</Label>
-                            </FormItem>
-                            <FormItem className="flex items-center space-x-3 space-y-0">
-                              <FormControl>
                                 <RadioGroupItem value="male" id="male"/>
                               </FormControl>
                               <Label htmlFor="male" className="text-base font-normal cursor-pointer">Male</Label>
                             </FormItem>
                             <FormItem className="flex items-center space-x-3 space-y-0">
                               <FormControl>
-                                <RadioGroupItem value="non-binary" id="non-binary" />
+                                <RadioGroupItem value="female" id="female" />
                               </FormControl>
-                              <Label htmlFor="non-binary" className="text-base font-normal cursor-pointer">Non-binary</Label>
+                              <Label htmlFor="female" className="text-base font-normal cursor-pointer">Female</Label>
                             </FormItem>
                           </RadioGroup>
                         </FormControl>
