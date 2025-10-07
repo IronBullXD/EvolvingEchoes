@@ -23,17 +23,24 @@ export default function StoryDisplay({ story }: StoryDisplayProps) {
       <div className="space-y-6">
         {story.map((text, index) => {
           const isPlayerAction = text.startsWith('> ');
+          const content = isPlayerAction ? text.substring(2) : text;
           return (
             <div
               key={index}
-              className={`text-lg/relaxed font-body animate-fade-in ${
+              className={`text-lg/relaxed font-body animate-fade-in flex ${
                 isPlayerAction
-                  ? 'text-muted-foreground italic'
-                  : 'text-foreground/90'
+                  ? 'justify-end text-muted-foreground/80 italic'
+                  : 'justify-start text-foreground/90'
               }`}
             >
-              <p className="ml-4">
-                {isPlayerAction ? text : `› ${text}`}
+              <p
+                className={`max-w-[85%] ${
+                  isPlayerAction
+                    ? 'bg-muted/50 rounded-lg px-4 py-2'
+                    : 'border-b border-border pb-1'
+                }`}
+              >
+                {content}
               </p>
             </div>
           );
